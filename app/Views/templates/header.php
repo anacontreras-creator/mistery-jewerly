@@ -33,7 +33,7 @@
 
                 <li class="nav-item">
                     <a class="nav-link" href="<?= base_url('/') ?>#contacto">
-                        CONTACTO
+                        MISTERY BOX
                     </a>
                 </li>
             </ul>
