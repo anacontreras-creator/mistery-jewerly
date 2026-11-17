@@ -263,6 +263,12 @@
                 letter-spacing: 2px;
             }
         }
+        .imagen-carrito {
+    width: 110px;
+    height: 115px;
+    object-fit: cover;
+    display: block;
+}
     </style>
 </head>
 
@@ -295,7 +301,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="<?= site_url('/') ?>#contacto">CONTACTO</a>
+                    <a class="nav-link" href="<?= site_url('/') ?>#contacto">MISTERY BOX</a>
                 </li>
             </ul>
 
@@ -337,10 +343,12 @@
                         $total += $subtotalProducto;
                     ?>
 
-                    <div class="producto-carrito">
-                        <!-- Imagen del producto desde tu BD -->
-                        <img src="<?= base_url('uploads/' . $producto['imagen']) ?>" alt="<?= esc($producto['nombre']) ?>">
-                        
+                   <div class="producto-carrito">
+    <img 
+        src="<?= base_url('img/productos/' . $producto['imagen']) ?>" 
+        alt="<?= esc($producto['nombre']) ?>"
+        class="imagen-carrito"
+    >
                         <div class="producto-info">
                             <h3><?= esc($producto['nombre']) ?></h3>
                             <p class="text-muted">Código: #<?= $id ?></p>
@@ -372,38 +380,46 @@
                 <?php endforeach; ?>
             </section>
 
-            <!-- SECCIÓN DERECHA: RESUMEN DE COMPRA -->
-            <aside class="resumen">
-                <h3>Resumen del pedido</h3>
-                
-                <div class="resumen-linea">
-                    <span>Subtotal</span>
-                    <span>$ <?= number_format($total, 0, ',', '.') ?></span>
-                </div>
-                
-                <div class="resumen-linea">
-                    <span>Envío</span>
-                    <span class="text-success">Gratis</span>
-                </div>
+           <!-- SECCIÓN DERECHA: RESUMEN DE COMPRA -->
+<aside class="resumen">
+    <h3>Resumen del pedido</h3>
 
-                <div class="resumen-linea resumen-total">
-                    <span>Total</span>
-                    <span>$ <?= number_format($total, 0, ',', '.') ?></span>
-                </div>
+    <?php $envioGratis = $total >= 100000; ?>
 
-                <a href="<?= site_url('checkout') ?>" class="boton-compra text-uppercase fw-semibold">
-                    Iniciar Compra
-                </a>
+    <div class="resumen-linea">
+        <span>Subtotal</span>
+        <span>$ <?= number_format($total, 0, ',', '.') ?></span>
+    </div>
 
-                <div class="ayuda">
-                    <span class="fw-semibold">¿Necesitás ayuda?</span>
-                    <p>Escribinos por WhatsApp ante cualquier duda con tu pago o pedido.</p>
-                </div>
-            </aside>
+    <div class="resumen-linea">
+        <span>Envío</span>
+        <span class="<?= $envioGratis ? 'text-success' : '' ?>">
+            <?= $envioGratis ? 'Gratis' : 'A calcular' ?>
+        </span>
+    </div>
 
-        </div>
+   <p class="texto-envio" style="font-size: 11px; color: #aaa; margin-top: 5px;">
+    Envío gratis en compras desde $100.000
+</p>
 
-    <?php else: ?>
+    <div class="resumen-linea resumen-total">
+        <span>Total</span>
+        <span>$ <?= number_format($total, 0, ',', '.') ?></span>
+    </div>
+
+    <a href="<?= site_url('checkout') ?>" class="boton-compra text-uppercase fw-semibold">
+        Iniciar Compra
+    </a>
+
+    <div class="ayuda">
+        <span class="fw-semibold">¿Necesitás ayuda?</span>
+        <p>Escribinos por WhatsApp ante cualquier duda con tu pago o pedido.</p>
+    </div>
+</aside>
+
+</div>
+
+<?php else: ?>
         <!-- ESTADO CUANDO EL CARRITO ESTÁ VACÍO -->
         <div class="carrito-vacio text-center my-5">
             <i class="bi bi-bag-x text-muted" style="font-size: 3rem;"></i>
