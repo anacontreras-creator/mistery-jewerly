@@ -1,24 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mystery Box | Mystery Jewelry</title>
+    <title>Mistery Box | Mystery Jewelry</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 
     <style>
-        :root {
-            --blanco: #f8f7f4;
-            --beige: #e9e6e1;
-            --gris: #d7d4cf;
-            --gris-texto: #777570;
-            --negro: #191919;
-        }
-
         * {
             margin: 0;
             padding: 0;
@@ -26,249 +15,258 @@
         }
 
         body {
-            background: var(--blanco);
-            color: var(--negro);
+            background: #f8f7f4;
+            color: #191919;
             font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
         }
 
         /* ENCABEZADO */
 
         .navbar {
-            min-height: 75px;
-            background: var(--blanco);
-            padding: 15px 6%;
-            border-bottom: 1px solid #e8e5df;
-        }
-
-        .navbar-brand {
-            color: var(--negro);
-            font-size: 17px;
-            letter-spacing: 5px;
-            font-weight: 500;
-            text-decoration: none;
-        }
-
-        .estrella {
-            font-size: 23px;
-            margin-right: 10px;
-        }
-
-        /* CONTENEDOR PRINCIPAL */
-
-        .mystery-container {
-            min-height: calc(100vh - 75px);
-            padding: 55px 7%;
+            width: 100%;
+            height: 93px;
+            padding: 0 5%;
             display: flex;
             align-items: center;
-            justify-content: center;
-        }
-
-        .mystery-content {
-            width: 100%;
-            max-width: 1250px;
-            min-height: 570px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            background: #eeece7;
-            overflow: hidden;
-        }
-
-        /* IMAGEN */
-
-        .imagen-box {
+            justify-content: space-between;
+            background: #f8f7f4;
+            border-bottom: 1px solid #e5e2dd;
             position: relative;
-            min-height: 570px;
+            z-index: 10;
+        }
+
+        .marca {
+            text-decoration: none;
+            color: #191919;
+            font-size: 19px;
+            letter-spacing: 6px;
+            font-weight: 400;
+            white-space: nowrap;
+        }
+
+        .marca span {
+            font-size: 29px;
+            margin-right: 12px;
+        }
+
+        .menu {
+            display: flex;
+            align-items: center;
+            gap: 38px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #191919;
+            font-size: 12px;
+            letter-spacing: 1.3px;
+            transition: opacity .3s;
+        }
+
+        .menu a:hover {
+            opacity: .5;
+        }
+
+        /* PORTADA MISTERY BOX */
+
+        .mistery-hero {
+            min-height: calc(100vh - 93px);
+            height: 830px;
+            max-height: 950px;
+            position: relative;
+            background: #f8f7f4;
             overflow: hidden;
         }
 
-        .imagen-box img {
-            width: 100%;
-            height: 100%;
+        /* TEXTO GIGANTE DEL FONDO */
+
+        .titulo-fondo {
             position: absolute;
-            object-fit: cover;
-            object-position: center;
+            top: 35%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            text-align: center;
+            font-size: clamp(75px, 13vw, 190px);
+            font-weight: 500;
+            letter-spacing: -10px;
+            line-height: 1;
+            color: #111;
+            white-space: nowrap;
+            z-index: 1;
         }
 
-        /* INFORMACIÓN */
+        /* PULSERA CENTRAL */
 
-        .informacion-box {
-            padding: 65px 55px;
-            display: flex;
-            flex-direction: column;
+        .pulsera-central {
+            position: absolute;
+            width: min(48vw, 690px);
+            height: auto;
+            max-height: 560px;
+            object-fit: contain;
+            top: 13%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+
+            /* Integra el fondo blanco de la foto */
+            mix-blend-mode: multiply;
+        }
+
+        /* BOTÓN INFERIOR IZQUIERDO */
+
+        .boton-experiencia {
+            position: absolute;
+            left: 5%;
+            bottom: 11%;
+            display: inline-flex;
+            align-items: center;
             justify-content: center;
-            align-items: flex-start;
-            background: linear-gradient(
-                145deg,
-                #eeece7,
-                #e4e0d9
-            );
-        }
-
-        .subtitulo {
-            font-size: 11px;
-            letter-spacing: 5px;
-            color: var(--gris-texto);
-            margin-bottom: 22px;
-        }
-
-        .titulo {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(38px, 4vw, 58px);
+            gap: 20px;
+            padding: 22px 40px;
+            min-width: 460px;
+            background: #202020;
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            letter-spacing: 2px;
             font-weight: 400;
-            line-height: 1.15;
-            margin-bottom: 25px;
+            transition: background .3s;
+            z-index: 4;
         }
+
+        .boton-experiencia:hover {
+            background: #55514d;
+            color: white;
+        }
+
+        .boton-experiencia span {
+            font-size: 25px;
+        }
+
+        /* DESCRIPCIÓN INFERIOR DERECHA */
 
         .descripcion {
-            font-size: 14px;
-            line-height: 2;
-            color: #66635e;
-            max-width: 430px;
-            margin-bottom: 25px;
-        }
-
-        .detalle {
-            font-family: 'Playfair Display', serif;
-            font-size: 18px;
-            font-style: italic;
-            color: #77736d;
-            margin-bottom: 35px;
-        }
-
-        /* BOTÓN */
-
-        .btn-experiencia {
-            display: inline-block;
-            padding: 17px 38px;
-            background: var(--negro);
-            color: white;
-            text-decoration: none;
-            font-size: 11px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            transition: .3s;
-            border: 1px solid var(--negro);
-        }
-
-        .btn-experiencia:hover {
-            background: transparent;
-            color: var(--negro);
-        }
-
-        .nota {
             position: absolute;
-            bottom: 30px;
-            right: 35px;
-            font-size: 11px;
-            color: white;
-            letter-spacing: 1px;
+            right: 5%;
+            bottom: 12%;
+            width: 440px;
             text-align: right;
-            max-width: 220px;
-            text-shadow: 0 1px 5px rgba(0,0,0,.5);
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-style: italic;
+            line-height: 1.5;
+            color: #292929;
+            z-index: 4;
         }
 
         /* RESPONSIVE */
 
         @media (max-width: 768px) {
 
-            .mystery-container {
-                padding: 25px 15px;
+            .navbar {
+                height: auto;
+                min-height: 80px;
+                padding: 20px 5%;
+                flex-direction: column;
+                gap: 18px;
             }
 
-            .mystery-content {
-                grid-template-columns: 1fr;
+            .marca {
+                font-size: 15px;
+                letter-spacing: 4px;
             }
 
-            .imagen-box {
-                min-height: 380px;
+            .menu {
+                gap: 20px;
             }
 
-            .informacion-box {
-                padding: 45px 30px;
+            .menu a {
+                font-size: 10px;
             }
 
-            .titulo {
-                font-size: 42px;
+            .mistery-hero {
+                height: 720px;
+                min-height: 720px;
             }
 
-            .nota {
-                bottom: 20px;
-                right: 20px;
+            .titulo-fondo {
+                top: 32%;
+                font-size: 17vw;
+                letter-spacing: -5px;
+            }
+
+            .pulsera-central {
+                width: 90%;
+                top: 18%;
+            }
+
+            .boton-experiencia {
+                left: 5%;
+                right: 5%;
+                bottom: 22%;
+                min-width: 0;
+                padding: 18px 12px;
+                font-size: 12px;
+                gap: 10px;
+            }
+
+            .descripcion {
+                width: 90%;
+                right: 5%;
+                bottom: 7%;
+                font-size: 19px;
+                text-align: center;
             }
         }
-
     </style>
 </head>
 
 <body>
 
     <!-- ENCABEZADO -->
+    <header class="navbar">
 
-    <nav class="navbar">
-        <a class="navbar-brand d-flex align-items-center"
-           href="<?= site_url('/') ?>">
-            <span class="estrella">✦</span>
-            MYSTERY JEWELRY
+        <a href="<?= site_url('/') ?>" class="marca">
+            <span>✦</span>MYSTERY JEWELRY
         </a>
-    </nav>
+
+        <nav class="menu">
+            <a href="<?= site_url('/') ?>">INICIO</a>
+            <a href="<?= site_url('productos') ?>">PRODUCTOS</a>
+            <a href="<?= site_url('mistery-box') ?>">MISTERY BOX</a>
+        </nav>
+
+    </header>
 
 
-    <!-- MYSTERY BOX -->
+    <!-- PORTADA -->
+    <main class="mistery-hero">
 
-    <main class="mystery-container">
+        <!-- TEXTO DE FONDO -->
+        <h1 class="titulo-fondo">
+            mistery box
+        </h1>
 
-        <section class="mystery-content">
+        <!-- IMAGEN DE LA PULSERA -->
 
-            <!-- IMAGEN DE LA MYSTERY BOX -->
+<img
+    src="<?= base_url('img/pulsera-mysterybox.png') ?>"
+    alt="Pulsera Mystery Jewelry"
+    class="pulsera-central"
+>
+        <!-- BOTÓN DE ACCESO -->
+        <a href="#experiencia" class="boton-experiencia">
+            ACCEDÉ A LA MISTERY BOX
+            <span>→</span>
+        </a>
 
-            <div class="imagen-box">
-
-                <img src="<?= base_url('img/mysterybox.png') ?>"
-                     alt="Mystery Box Mystery Jewelry">
-
-                <div class="nota">
-                    Una sorpresa especial,
-                    elegida para vos.
-                </div>
-
-            </div>
-
-
-            <!-- INFORMACIÓN -->
-
-            <div class="informacion-box">
-
-                <p class="subtitulo">
-                    MYSTERY JEWELRY EXPERIENCE
-                </p>
-
-                <h1 class="titulo">
-                    A little mystery,<br>
-                    a lot of magic.
-                </h1>
-
-                <p class="descripcion">
-                    Descubrí una experiencia diferente con nuestra
-                    Mystery Box. Una selección sorpresa de accesorios
-                    elegidos especialmente para vos.
-
-                    Cada caja es una oportunidad para descubrir
-                    nuevas piezas, sorprenderte y encontrar
-                    algo que te encante.
-                </p>
-
-                <p class="detalle">
-                    ¿Estás lista para descubrir tu sorpresa?
-                </p>
-
-                <a href="<?= site_url('mysterybox/experiencia') ?>"
-                   class="btn-experiencia">
-                    DESCUBRIR MI MYSTERY BOX
-                </a>
-
-            </div>
-
-        </section>
+        <!-- DESCRIPCIÓN -->
+        <p class="descripcion">
+            Una experiencia sorpresa donde vas a descubrir
+            accesorios únicos y llenos de estilo.
+        </p>
 
     </main>
 

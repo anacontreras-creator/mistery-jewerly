@@ -39,6 +39,8 @@ $routes->get('carrito', 'Productos::verCarrito');
 $routes->post('carrito/aumentar/(:num)', 'Productos::aumentarCantidad/$1');
 
 $routes->post('carrito/disminuir/(:num)', 'Productos::disminuirCantidad/$1');
+
+
 $routes->get('mysterybox', function () {
     return view('mistery box/index');
 });

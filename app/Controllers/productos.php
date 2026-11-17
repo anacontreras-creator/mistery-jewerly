@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\ProductoModel;
+use App\Models\CarritoModel;
 
 class Productos extends BaseController
 {
@@ -59,35 +60,64 @@ class Productos extends BaseController
         return redirect()->to('/productos');
     }
 
-    // AGREGAR AL CARRITO: requiere iniciar sesión
-    public function agregarAlCarrito($id)
-    {
-        if (!session()->get('isLoggedIn')) {
-            return redirect()->to('/login')
-                ->with('error', 'Iniciá sesión para agregar productos al carrito.');
-        }
+    
+// AGREGAR AL CARRITO: requiere iniciar sesión
+public function agregarAlCarrito($id)
+{
+    if (!session()->get('isLoggedIn')) {
+        return redirect()->to('/login')
+            ->with('error', 'Iniciá sesión para agregar productos al carrito.');
+    }
 
-        $productoModel = new ProductoModel();
-        $producto = $productoModel->find($id);
+    $productoModel = new ProductoModel();
+    $carritoModel = new CarritoModel();
 
-        if (!$producto) {
-            return redirect()->to('/productos');
-        }
+    $producto = $productoModel->find($id);
 
-        $carrito = session()->get('carrito') ?? [];
-
-        $carrito[$id] = ($carrito[$id] ?? 0) + 1;
-
-        session()->set('carrito', $carrito);
-
-        session()->setFlashdata('notificacionCarrito', [
-            'nombre'   => $producto['nombre'],
-            'imagen'   => $producto['imagen'] ?? '',
-            'cantidad' => $carrito[$id]
-        ]);
-
+    if (!$producto) {
         return redirect()->to('/productos');
     }
+
+    // Obtener el ID del usuario conectado
+    $idUsuario = session()->get('id');
+
+    // Comprobar si el producto ya está en el carrito
+    $item = $carritoModel
+        ->where('id_usuario', $idUsuario)
+        ->where('id_productos', $id)
+        ->first();
+
+    if ($item) {
+
+        // Si ya existe, aumentar la cantidad
+        $carritoModel->update($item['id_carrito'], [
+            'cantidad' => $item['cantidad'] + 1
+        ]);
+
+        $cantidad = $item['cantidad'] + 1;
+
+    } else {
+
+        // Si no existe, guardar un nuevo registro
+        $carritoModel->insert([
+            'id_usuario' => $idUsuario,
+            'id_productos' => $id,
+            'cantidad' => 1
+        ]);
+
+        $cantidad = 1;
+    }
+
+    // Mantener la notificación que ya tenías
+    session()->setFlashdata('notificacionCarrito', [
+        'nombre'   => $producto['nombre'],
+        'imagen'   => $producto['imagen'] ?? '',
+        'cantidad' => $cantidad
+    ]);
+
+    return redirect()->to('/productos');
+}
+
 
     // VER CARRITO: requiere iniciar sesión
     public function verCarrito()
