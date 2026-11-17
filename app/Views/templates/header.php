@@ -31,11 +31,11 @@
                     </a>
                 </li>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="<?= base_url('/') ?>#contacto">
-                        MISTERY BOX
-                    </a>
-                </li>
+              <li class="nav-item">
+    <a class="nav-link" href="<?= base_url('mysterybox') ?>">
+        MISTERY BOX
+    </a>
+</li>
             </ul>
 
             <div class="d-flex align-items-center navbar-icons">
