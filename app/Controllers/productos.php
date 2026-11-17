@@ -120,71 +120,94 @@ public function agregarAlCarrito($id)
 
 
     // VER CARRITO: requiere iniciar sesión
-    public function verCarrito()
-    {
-        if (!session()->get('isLoggedIn')) {
-            return redirect()->to('/login')
-                ->with('error', 'Iniciá sesión para ver tu carrito.');
-        }
-
-        $productoModel = new ProductoModel();
-
-        $carrito = session()->get('carrito') ?? [];
-
-        $datos['productos'] = [];
-
-        if (!empty($carrito)) {
-            foreach ($carrito as $id => $cantidad) {
-
-                $producto = $productoModel->find($id);
-
-                if ($producto) {
-                    $producto['cantidad'] = (int) $cantidad;
-                    $datos['productos'][] = $producto;
-                }
-            }
-        }
-
-        return view('carrito/index', $datos);
+   
+public function verCarrito()
+{
+    // Verificar que el usuario haya iniciado sesión
+    if (!session()->get('isLoggedIn')) {
+        return redirect()->to('/login');
     }
 
-    // AUMENTAR CANTIDAD: requiere iniciar sesión
-    public function aumentarCantidad($id)
-    {
-        if (!session()->get('isLoggedIn')) {
-            return redirect()->to('/login');
+    $carritoModel = new CarritoModel();
+    $productoModel = new ProductoModel();
+
+    // Obtener el ID del usuario conectado
+    $idUsuario = session()->get('id');
+
+    // Buscar los productos de ese usuario en la base de datos
+    $items = $carritoModel
+        ->where('id_usuario', $idUsuario)
+        ->findAll();
+
+    $productos = [];
+
+    foreach ($items as $item) {
+
+        // Buscar los datos del producto
+        $producto = $productoModel->find($item['id_productos']);
+
+        if ($producto) {
+            $producto['cantidad'] = $item['cantidad'];
+
+            $productos[] = $producto;
         }
-
-        $carrito = session()->get('carrito') ?? [];
-
-        if (isset($carrito[$id])) {
-            $carrito[$id]++;
-        }
-
-        session()->set('carrito', $carrito);
-
-        return redirect()->to('/carrito');
     }
 
-    // DISMINUIR CANTIDAD: requiere iniciar sesión
-    public function disminuirCantidad($id)
-    {
-        if (!session()->get('isLoggedIn')) {
-            return redirect()->to('/login');
-        }
+    // Enviar los productos a la vista
+    $datos['productos'] = $productos;
 
-        $carrito = session()->get('carrito') ?? [];
+    return view('carrito/index', $datos);
+}
 
-        if (isset($carrito[$id])) {
-            $carrito[$id]--;
 
-            if ($carrito[$id] <= 0) {
-                unset($carrito[$id]);
-            }
-        }
 
-        session()->set('carrito', $carrito);
-
-        return redirect()->to('/carrito');
+public function aumentarCantidad($idProducto)
+{
+    if (!session()->get('isLoggedIn')) {
+        return redirect()->to('/login');
     }
+
+    $carritoModel = new CarritoModel();
+
+    $item = $carritoModel
+        ->where('id_usuario', session()->get('id'))
+        ->where('id_productos', $idProducto)
+        ->first();
+
+    if ($item) {
+        $carritoModel->update($item['id_carrito'], [
+            'cantidad' => $item['cantidad'] + 1
+        ]);
+    }
+
+    return redirect()->to('/carrito');
+}
+
+
+public function disminuirCantidad($idProducto)
+{
+    if (!session()->get('isLoggedIn')) {
+        return redirect()->to('/login');
+    }
+
+    $carritoModel = new CarritoModel();
+
+    $item = $carritoModel
+        ->where('id_usuario', session()->get('id'))
+        ->where('id_productos', $idProducto)
+        ->first();
+
+    if ($item) {
+        if ($item['cantidad'] > 1) {
+            $carritoModel->update($item['id_carrito'], [
+                'cantidad' => $item['cantidad'] - 1
+            ]);
+        } else {
+            $carritoModel->delete($item['id_carrito']);
+        }
+    }
+
+    return redirect()->to('/carrito');
+}
+
 }
