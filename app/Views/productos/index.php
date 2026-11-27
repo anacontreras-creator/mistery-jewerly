@@ -472,6 +472,37 @@ $productos = $productos ?? [];
     }
 }
 
+.producto-imagen {
+    position: relative;
+    overflow: hidden;
+}
+
+.sin-stock {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+
+    padding: 6px 10px;
+
+    background: rgba(25, 25, 25, 0.35);
+    color: #fff;
+
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+}
+.boton-carrito.agotado {
+    background: #d5d5d5;
+    color: #fff;
+    border: 1px solid #d5d5d5;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.boton-carrito.agotado:hover {
+    background: #d5d5d5;
+    color: #fff;
+}
     </style>
 </head>
 
@@ -550,16 +581,22 @@ $productos = $productos ?? [];
                          data-precio="<?= esc((string) $precio) ?>">
 
                     <div class="producto-imagen">
-                        <?php if ($urlImagen !== ''): ?>
-                            <img src="<?= esc($urlImagen) ?>"
-                                 alt="<?= esc($nombre) ?>"
-                                 loading="lazy">
-                        <?php else: ?>
-                            <div class="d-flex h-100 align-items-center justify-content-center">
-                                <span>✦ MYSTERY JEWELRY</span>
-                            </div>
-                        <?php endif; ?>
-                    </div>
+    <?php if ($urlImagen !== ''): ?>
+        <img src="<?= esc($urlImagen) ?>"
+             alt="<?= esc($nombre) ?>"
+             loading="lazy">
+    <?php else: ?>
+        <div class="d-flex h-100 align-items-center justify-content-center">
+            <span>✦ MYSTERY JEWELRY</span>
+        </div>
+    <?php endif; ?>
+
+    <?php if ((int) $producto['stock'] <= 0): ?>
+        <div class="sin-stock">
+            SIN STOCK
+        </div>
+    <?php endif; ?>
+</div>
 
                     <div class="producto-info">
                         <h2><?= esc($nombre) ?></h2>
@@ -570,14 +607,24 @@ $productos = $productos ?? [];
 
                         <p class="precio">$ <?= number_format($precio, 0, ',', '.') ?></p>
 
-                        <form action="<?= site_url('carrito/agregar/' . $idProducto) ?>" method="post">
-                            <?= csrf_field() ?>
-                            <button type="submit" class="boton-carrito">
-                                <i class="bi bi-bag-plus"></i>
-                                AGREGAR AL CARRITO
-                            </button>
-                        </form>
-                    </div>
+                       <?php if ((int) $producto['stock'] <= 0): ?>
+
+    <button type="button" class="boton-carrito agotado" disabled>
+        <i class="bi bi-bag-x"></i>
+        SIN STOCK
+    </button>
+
+<?php else: ?>
+
+    <form action="<?= site_url('carrito/agregar/' . $idProducto) ?>" method="post">
+        <?= csrf_field() ?>
+        <button type="submit" class="boton-carrito">
+            <i class="bi bi-bag-plus"></i>
+            AGREGAR AL CARRITO
+        </button>
+    </form>
+
+<?php endif; ?>
                 </article>
 
             <?php endforeach; ?>

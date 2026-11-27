@@ -121,6 +121,7 @@ public function agregarAlCarrito($id)
 
     // VER CARRITO: requiere iniciar sesión
    
+
 public function verCarrito()
 {
     // Verificar que el usuario haya iniciado sesión
@@ -134,7 +135,7 @@ public function verCarrito()
     // Obtener el ID del usuario conectado
     $idUsuario = session()->get('id');
 
-    // Buscar los productos de ese usuario en la base de datos
+    // Buscar los productos del usuario
     $items = $carritoModel
         ->where('id_usuario', $idUsuario)
         ->findAll();
@@ -143,21 +144,27 @@ public function verCarrito()
 
     foreach ($items as $item) {
 
-        // Buscar los datos del producto
         $producto = $productoModel->find($item['id_productos']);
 
         if ($producto) {
             $producto['cantidad'] = $item['cantidad'];
-
             $productos[] = $producto;
         }
     }
 
-    // Enviar los productos a la vista
-    $datos['productos'] = $productos;
+    // Calcular el total desde el modelo
+    $total = $carritoModel->calcularTotal($productos);
 
-    return view('carrito/index', $datos);
+    // Determinar si el envío es gratis desde el modelo
+    $envioGratis = $carritoModel->tieneEnvioGratis($total);
+
+    // Enviar los datos a la vista
+    $datos['productos'] = $productos;
+    $datos['total'] = $total;
+    $datos['envioGratis'] = $envioGratis;
+return view('carrito/index', $datos);
 }
+
 
 
 

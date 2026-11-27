@@ -46,3 +46,14 @@ $routes->get('mysterybox', function () {
 });
 $routes->post('carrito/aumentar/(:num)', 'Productos::aumentarCantidad/$1');
 $routes->post('carrito/disminuir/(:num)', 'Productos::disminuirCantidad/$1');
+
+$routes->get('/admin', 'Admin::index');
+$routes->post('/admin/productos/guardar', 'Admin::guardar');
+$routes->get('/admin/editar/(:num)', 'Admin::editar/$1');
+$routes->post('/admin/actualizar/(:num)', 'Admin::actualizar/$1');
+$routes->get('/admin', 'Admin::index');
+$routes->post('/admin/productos/guardar', 'Admin::guardar');
+
+$routes->get('/admin/editar/(:num)', 'Admin::editar/$1');
+$routes->post('/admin/actualizar/(:num)', 'Admin::actualizar/$1');
+$routes->post('/admin/eliminar/(:num)', 'Admin::eliminar/$1');
