@@ -5,11 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Mi carrito | Mystery Jewelry</title>
 
+    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Tipografías -->
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 
     <style>
+
         * {
             box-sizing: border-box;
         }
@@ -22,6 +28,7 @@
         }
 
         /* ENCABEZADO MYSTERY JEWELRY */
+
         .navbar {
             background: #f8f7f4;
             border-bottom: 1px solid #e5e2de;
@@ -56,6 +63,7 @@
             color: #222;
             font-size: 18px;
             margin-left: 18px;
+            text-decoration: none;
         }
 
         .navbar-toggler {
@@ -66,7 +74,8 @@
             box-shadow: none;
         }
 
-        /* CARRITO */
+        /* CONTENEDOR DEL CARRITO */
+
         .carrito-contenedor {
             max-width: 1150px;
             margin: 45px auto;
@@ -85,12 +94,16 @@
             margin: 25px 0 30px;
         }
 
+        /* DISTRIBUCIÓN DE LAS DOS COLUMNAS */
+
         .carrito-layout {
             display: grid;
             grid-template-columns: 2fr 1fr;
             gap: 45px;
             align-items: start;
         }
+
+        /* PRODUCTOS */
 
         .producto-carrito {
             display: flex;
@@ -109,6 +122,7 @@
 
         .producto-info {
             flex: 1;
+            min-width: 0;
         }
 
         .producto-info h3 {
@@ -128,45 +142,46 @@
             white-space: nowrap;
         }
 
-        /* CANTIDAD */
-.controles-cantidad {
-    display: inline-flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    margin-top: 10px;
-    padding: 4px 6px;
-    border: 1px solid #c9beb2;
-    border-radius: 50px;
-    background: #f8f7f4;
-    min-width: 135px;
-}
+        /* CONTROLES DE CANTIDAD */
 
-.controles-cantidad form {
-    margin: 0;
-}
+        .controles-cantidad {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-top: 10px;
+            padding: 4px 6px;
+            border: 1px solid #c9beb2;
+            border-radius: 50px;
+            background: #f8f7f4;
+            min-width: 135px;
+        }
 
-.boton-cantidad {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    border: none;
-    border-radius: 50%;
-    background: #eee8e1;
-    color: #292724;
-    font-size: 17px;
-    cursor: pointer;
-    transition: background 0.2s ease;
-}
+        .controles-cantidad form {
+            margin: 0;
+        }
 
-.boton-cantidad:hover {
-    background: #ded5ca;
-}
+        .boton-cantidad {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border: none;
+            border-radius: 50%;
+            background: #eee8e1;
+            color: #292724;
+            font-size: 17px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
 
+        .boton-cantidad:hover {
+            background: #ded5ca;
+        }
 
-        /* RESUMEN */
+        /* RESUMEN DE COMPRA */
+
         .resumen {
             background: #e9e6e1;
             padding: 25px;
@@ -223,25 +238,37 @@
             margin-top: 12px;
         }
 
-        .seguir {
-            display: inline-block;
-            margin-top: 25px;
-            color: #756456;
-            font-size: 13px;
+        .texto-envio {
+            font-size: 11px;
+            color: #aaa;
+            margin-top: 5px;
         }
+
+        /* CARRITO VACÍO */
 
         .carrito-vacio {
             padding: 30px 0;
         }
 
+        .imagen-carrito {
+            width: 110px;
+            height: 115px;
+            object-fit: cover;
+            display: block;
+        }
+
         /* RESPONSIVE */
+
         @media (max-width: 800px) {
+
             .iconos {
                 padding-top: 10px;
             }
+
         }
 
         @media (max-width: 750px) {
+
             .carrito-layout {
                 grid-template-columns: 1fr;
                 gap: 30px;
@@ -255,68 +282,88 @@
                 width: 85px;
                 height: 85px;
             }
+
         }
 
         @media (max-width: 520px) {
+
             .marca {
                 font-size: 11px;
                 letter-spacing: 2px;
             }
+
         }
-        .imagen-carrito {
-    width: 110px;
-    height: 115px;
-    object-fit: cover;
-    display: block;
-}
+
     </style>
 </head>
 
 <body>
 
 <!-- ENCABEZADO -->
+
 <nav class="navbar navbar-expand-lg">
+
     <div class="container-fluid p-0">
 
-        <a class="navbar-brand marca d-flex align-items-center" href="<?= site_url('/') ?>">
+        <a class="navbar-brand marca d-flex align-items-center"
+           href="<?= site_url('/') ?>">
+
             <span class="estrella">✦</span>
             MYSTERY JEWELRY
+
         </a>
 
-        <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menuPrincipal"
                 aria-label="Abrir menú">
+
             <span class="navbar-toggler-icon"></span>
+
         </button>
 
         <div class="collapse navbar-collapse" id="menuPrincipal">
 
             <ul class="navbar-nav mx-auto">
+
                 <li class="nav-item">
-                    <a class="nav-link" href="<?= site_url('/') ?>">INICIO</a>
+                    <a class="nav-link" href="<?= site_url('/') ?>">
+                        INICIO
+                    </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="<?= site_url('productos') ?>">PRODUCTOS</a>
+                    <a class="nav-link" href="<?= site_url('productos') ?>">
+                        PRODUCTOS
+                    </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="<?= site_url('/') ?>#contacto">MISTERY BOX</a>
+                    <a class="nav-link" href="<?= site_url('/') ?>#contacto">
+                        MISTERY BOX
+                    </a>
                 </li>
+
             </ul>
 
+            <div class="iconos">
 
                 <a href="<?= site_url('carrito') ?>" aria-label="Carrito">
                     <i class="bi bi-bag"></i>
                 </a>
+
             </div>
 
         </div>
+
     </div>
+
 </nav>
 
+
 <!-- CONTENIDO DEL CARRITO -->
-<!-- CONTENIDO DEL CARRITO -->
+
 <div class="carrito-contenedor">
 
     <a href="<?= site_url('productos') ?>" class="volver">
@@ -325,115 +372,220 @@
 
     <h1 class="titulo-carrito">Mi carrito</h1>
 
+
     <?php if (!empty($productos)): ?>
 
-        <?php $total = 0; ?>
 
         <div class="carrito-layout">
 
-            <!-- SECCIÓN IZQUIERDA: LISTA DE PRODUCTOS -->
+
+            <!-- SECCIÓN IZQUIERDA: PRODUCTOS -->
+
             <section>
+
                 <?php foreach ($productos as $producto): ?>
+
                     <?php
                         $id = $producto['id_productos'];
-                        // Forzamos el precio a flotante o entero por seguridad
-                        $precio = (float) $producto['precio']; 
                         $cantidad = (int) $producto['cantidad'];
+                        $precio = (float) $producto['precio'];
+
                         $subtotalProducto = $precio * $cantidad;
-                        $total += $subtotalProducto;
                     ?>
 
-                   <div class="producto-carrito">
-    <img 
-        src="<?= base_url('img/productos/' . $producto['imagen']) ?>" 
-        alt="<?= esc($producto['nombre']) ?>"
-        class="imagen-carrito"
-    >
+                    <div class="producto-carrito">
+
+                        <img
+                            src="<?= base_url('img/productos/' . $producto['imagen']) ?>"
+                            alt="<?= esc($producto['nombre']) ?>"
+                            class="imagen-carrito"
+                        >
+
                         <div class="producto-info">
-                            <h3><?= esc($producto['nombre']) ?></h3>
-                            <p class="text-muted">Código: #<?= $id ?></p>
-                            
-                            <!-- Controles de Cantidad conectados al Backend -->
-                            <!-- Controles de Cantidad conectados a tus rutas reales -->
-<div class="controles-cantidad">
-    
-    <!-- Botón Disminuir (-) -->
-    <form action="<?= site_url('carrito/disminuir/' . $id) ?>" method="POST">
-        <button type="submit" class="boton-cantidad">-</button>
-    </form>
 
-    <span><?= $cantidad ?></span>
+                            <h3>
+                                <?= esc($producto['nombre']) ?>
+                            </h3>
 
-    <!-- Botón Aumentar (+) -->
-    <form action="<?= site_url('carrito/aumentar/' . $id) ?>" method="POST">
-        <button type="submit" class="boton-cantidad">+</button>
-    </form>
-    
-</div>
+                            <p class="text-muted">
+                                Código: #<?= $id ?>
+                            </p>
 
 
-                        <!-- Precio Total por esa Fila de Producto -->
-                        <div class="producto-precio fw-medium">
-                            $ <?= number_format($subtotalProducto, 0, ',', '.') ?>
+                            <!-- CONTROLES DE CANTIDAD -->
+
+                            <div class="controles-cantidad">
+
+                                <!-- DISMINUIR -->
+
+                                <form
+                                    action="<?= site_url('carrito/disminuir/' . $id) ?>"
+                                    method="POST"
+                                >
+
+                                    <button type="submit" class="boton-cantidad">
+                                        -
+                                    </button>
+
+                                </form>
+
+
+                                <span><?= $cantidad ?></span>
+
+
+                                <!-- AUMENTAR -->
+
+                                <form
+                                    action="<?= site_url('carrito/aumentar/' . $id) ?>"
+                                    method="POST"
+                                >
+
+                                    <button type="submit" class="boton-cantidad">
+                                        +
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+
+                            <!-- PRECIO DEL PRODUCTO -->
+
+                            <div class="producto-precio fw-medium">
+
+                                $ <?= number_format($subtotalProducto, 0, ',', '.') ?>
+
+                            </div>
+
                         </div>
+
                     </div>
+
                 <?php endforeach; ?>
+
             </section>
 
-           <!-- SECCIÓN DERECHA: RESUMEN DE COMPRA -->
-<aside class="resumen">
-    <h3>Resumen del pedido</h3>
 
-    <?php $envioGratis = $total >= 100000; ?>
+            <!-- SECCIÓN DERECHA: RESUMEN DE COMPRA -->
 
-    <div class="resumen-linea">
-        <span>Subtotal</span>
-        <span>$ <?= number_format($total, 0, ',', '.') ?></span>
-    </div>
+            <aside class="resumen">
 
-    <div class="resumen-linea">
-        <span>Envío</span>
-        <span class="<?= $envioGratis ? 'text-success' : '' ?>">
-            <?= $envioGratis ? 'Gratis' : 'A calcular' ?>
-        </span>
-    </div>
+                <h3>Resumen del pedido</h3>
 
-   <p class="texto-envio" style="font-size: 11px; color: #aaa; margin-top: 5px;">
-    Envío gratis en compras desde $100.000
-</p>
 
-    <div class="resumen-linea resumen-total">
-        <span>Total</span>
-        <span>$ <?= number_format($total, 0, ',', '.') ?></span>
-    </div>
+                <!-- SUBTOTAL -->
 
-    <a href="<?= site_url('checkout') ?>" class="boton-compra text-uppercase fw-semibold">
-        Iniciar Compra
-    </a>
+                <div class="resumen-linea">
 
-    <div class="ayuda">
-        <span class="fw-semibold">¿Necesitás ayuda?</span>
-        <p>Escribinos por WhatsApp ante cualquier duda con tu pago o pedido.</p>
-    </div>
-</aside>
+                    <span>Subtotal</span>
 
-</div>
+                    <span>
+                        $ <?= number_format($total, 0, ',', '.') ?>
+                    </span>
 
-<?php else: ?>
-        <!-- ESTADO CUANDO EL CARRITO ESTÁ VACÍO -->
-        <div class="carrito-vacio text-center my-5">
-            <i class="bi bi-bag-x text-muted" style="font-size: 3rem;"></i>
-            <p class="mt-3 text-muted">Tu carrito está vacío en este momento.</p>
-            <a href="<?= site_url('productos') ?>" class="btn btn-dark rounded-0 px-4 mt-2 text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">
-                Ver Productos
-            </a>
+                </div>
+
+
+                <!-- ENVÍO -->
+
+                <div class="resumen-linea">
+
+                    <span>Envío</span>
+
+                    <span class="<?= $envioGratis ? 'text-success' : '' ?>">
+
+                        <?= $envioGratis ? 'Gratis' : 'A calcular' ?>
+
+                    </span>
+
+                </div>
+
+
+                <p class="texto-envio">
+                    Envío gratis en compras desde $100.000
+                </p>
+
+
+                <!-- TOTAL -->
+
+                <div class="resumen-linea resumen-total">
+
+                    <span>Total</span>
+
+                    <span>
+                        $ <?= number_format($total, 0, ',', '.') ?>
+                    </span>
+
+                </div>
+
+
+                <!-- BOTÓN DE COMPRA -->
+
+                <a
+                    href="<?= site_url('checkout') ?>"
+                    class="boton-compra text-uppercase fw-semibold"
+                >
+
+                    Iniciar Compra
+
+                </a>
+
+
+                <!-- AYUDA -->
+
+                <div class="ayuda">
+
+                    <span class="fw-semibold">
+                        ¿Necesitás ayuda?
+                    </span>
+
+                    <p>
+                        Escribinos por WhatsApp ante cualquier duda con tu pago o pedido.
+                    </p>
+
+                </div>
+
+            </aside>
+
+
         </div>
+
+
+    <?php else: ?>
+
+
+        <!-- CARRITO VACÍO -->
+
+        <div class="carrito-vacio text-center my-5">
+
+            <i class="bi bi-bag-x text-muted" style="font-size: 3rem;"></i>
+
+            <p class="mt-3 text-muted">
+                Tu carrito está vacío en este momento.
+            </p>
+
+            <a
+                href="<?= site_url('productos') ?>"
+                class="btn btn-dark rounded-0 px-4 mt-2 text-uppercase"
+                style="font-size: 0.85rem; letter-spacing: 1px;"
+            >
+
+                Ver Productos
+
+            </a>
+
+        </div>
+
+
     <?php endif; ?>
 
+
 </div>
 
-<!-- Scripts de Bootstrap (Necesarios para que funcione el Navbar responsive en tu diseño) -->
-<script src="https://jsdelivr.net"></script>
+
+<!-- JAVASCRIPT BOOTSTRAP -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

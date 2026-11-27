@@ -21,52 +21,88 @@
             overflow-x: hidden;
         }
 
-        /* ENCABEZADO */
+       
+/* ENCABEZADO MYSTERY JEWELRY */
 
-        .navbar {
-            width: 100%;
-            height: 93px;
-            padding: 0 5%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: #f8f7f4;
-            border-bottom: 1px solid #e5e2dd;
-            position: relative;
-            z-index: 10;
-        }
+.navbar {
+    min-height: 60px;
+    background: #f8f7f4;
+    border-bottom: 1px solid #e5e2de;
+}
 
-        .marca {
-            text-decoration: none;
-            color: #191919;
-            font-size: 19px;
-            letter-spacing: 6px;
-            font-weight: 400;
-            white-space: nowrap;
-        }
+.marca {
+    font-size: 16px;
+    letter-spacing: 5px;
+    font-weight: 400;
+    white-space: nowrap;
+}
 
-        .marca span {
-            font-size: 29px;
-            margin-right: 12px;
-        }
+.estrella-logo {
+    font-size: 25px;
+    margin-right: 10px;
+}
 
-        .menu {
-            display: flex;
-            align-items: center;
-            gap: 38px;
-        }
+.navbar .nav-link {
+    color: #191919;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 10px 13px !important;
+}
 
-        .menu a {
-            text-decoration: none;
-            color: #191919;
-            font-size: 12px;
-            letter-spacing: 1.3px;
-            transition: opacity .3s;
-        }
+.navbar .nav-link:hover {
+    color: #777570;
+}
 
-        .menu a:hover {
-            opacity: .5;
-        }
+.icono-nav {
+    font-size: 18px;
+    margin-left: 15px;
+}
+
+.navbar-icons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.search-toggle {
+    background: none;
+    border: none;
+    color: #191919;
+    cursor: pointer;
+    padding: 0;
+}
+
+@media (max-width: 991px) {
+    .marca {
+        font-size: 14px;
+        letter-spacing: 3px;
+    }
+
+    .navbar .nav-link {
+        padding: 9px 0 !important;
+    }
+
+    .icono-nav {
+        margin: 10px 12px 10px 0;
+    }
+}
+
+@media (max-width: 575px) {
+    .navbar {
+        padding: 8px 0;
+    }
+
+    .marca {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .estrella-logo {
+        font-size: 21px;
+        margin-right: 6px;
+    }
+}
+
 
         /* PORTADA MISTERY BOX */
 
@@ -224,21 +260,7 @@
 </head>
 
 <body>
-
-    <!-- ENCABEZADO -->
-    <header class="navbar">
-
-        <a href="<?= site_url('/') ?>" class="marca">
-            <span>✦</span>MYSTERY JEWELRY
-        </a>
-
-        <nav class="menu">
-            <a href="<?= site_url('/') ?>">INICIO</a>
-            <a href="<?= site_url('productos') ?>">PRODUCTOS</a>
-            <a href="<?= site_url('mistery-box') ?>">MISTERY BOX</a>
-        </nav>
-
-    </header>
+    <?= $this->include('templates/header') ?>
 
 
     <!-- PORTADA -->

@@ -17,4 +17,22 @@ class CarritoModel extends Model
     ];
 
     protected $useTimestamps = false;
+
+    // Calcular el total de los productos
+    public function calcularTotal($productos)
+    {
+        $total = 0;
+
+        foreach ($productos as $producto) {
+            $total += $producto['precio'] * $producto['cantidad'];
+        }
+
+        return $total;
+    }
+
+    // Determinar si corresponde envío gratis
+    public function tieneEnvioGratis($total)
+    {
+        return $total >= 100000;
+    }
 }
