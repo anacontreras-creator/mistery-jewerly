@@ -340,7 +340,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="<?= site_url('/') ?>#contacto">
+                    <a class="nav-link" href="<?= site_url('mistery box\index.php') ?>#contacto">
                         MISTERY BOX
                     </a>
                 </li>
