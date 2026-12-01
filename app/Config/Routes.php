@@ -61,3 +61,5 @@ $routes->get('pago/mysterybox', 'Pago::mysterybox');
 $routes->get('pago/exito', 'Pago::exito');
 $routes->get('pago/pendiente', 'Pago::pendiente');
 $routes->get('pago/error', 'Pago::error');
+$routes->get('checkout', 'Checkout::index');
+$routes->post('checkout/procesar', 'Checkout::procesar');
