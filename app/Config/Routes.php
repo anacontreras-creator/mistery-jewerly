@@ -57,3 +57,7 @@ $routes->post('/admin/productos/guardar', 'Admin::guardar');
 $routes->get('/admin/editar/(:num)', 'Admin::editar/$1');
 $routes->post('/admin/actualizar/(:num)', 'Admin::actualizar/$1');
 $routes->post('/admin/eliminar/(:num)', 'Admin::eliminar/$1');
+$routes->get('pago/mysterybox', 'Pago::mysterybox');
+$routes->get('pago/exito', 'Pago::exito');
+$routes->get('pago/pendiente', 'Pago::pendiente');
+$routes->get('pago/error', 'Pago::error');

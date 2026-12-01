@@ -435,11 +435,9 @@
             class="pulsera-central"
         >
 
-        <a href="#experiencia" class="boton-experiencia">
-            ACCEDÉ A LA MISTERY BOX
-            <span>→</span>
-        </a>
-
+       <a href="<?= site_url('pago/mysterybox') ?>" class="boton-experiencia">
+    ACCEDÉ A LA MISTERY BOX <span>→</span>
+</a>
         <p class="descripcion">
             Una experiencia sorpresa donde vas a descubrir
             accesorios únicos y llenos de estilo.
