@@ -63,3 +63,4 @@ $routes->get('pago/pendiente', 'Pago::pendiente');
 $routes->get('pago/error', 'Pago::error');
 $routes->get('checkout', 'Checkout::index');
 $routes->post('checkout/procesar', 'Checkout::procesar');
+$routes->post('pagos/webhook', 'Checkout::webhook');
