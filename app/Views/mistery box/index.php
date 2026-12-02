@@ -426,7 +426,7 @@
     <main class="mistery-hero">
 
         <h1 class="titulo-fondo">
-            mistery box
+            mystery box
         </h1>
 
         <img
